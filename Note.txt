@@ -144,7 +144,7 @@
     - container / container-fluid - Apply for Container tags
     - Margin : m/mt/mb/ms/me-1/2/3/4/5
     - Padding : p/pt/pb/ps/pe-1/2/3/4/5
-    - color: danger,success,warning,dark,light,secondary,info, primary
+    - color: 6ary
     - border: border rounded shadow border-color
     - background color : bg-color
     - text-align : text-center/start/end
@@ -203,7 +203,7 @@ WEB Technologies & AI
 
       JAVASCRIPT
 -----------------------------
-1. JS is Programming Language used to  used to make pages interactive. It also runs in browser as well as severs using Nodejs.
+1. JS is Programming Language used to  used to make pages interactive. It also runs in browser as well as servers using Nodejs.
 2. NodeJs: Runtime Environment for js outside the browser
 3. Basic concepts of JS 
     - Display Contents : console.log(contents)
@@ -293,7 +293,7 @@ WEB Technologies & AI
                 - Currying Function : Technique of making multi argument function into sequence of single argument function, so inner most function can use closure property to perform tsk.
                 - Default parameters: JS allow to assign default values to a function parameter, If a caller doesnot provide a value then default value is used.
     - Array : used to store multiple values in a single variable.
-                -  using [] to store numtiple values.
+                - using [] to store multiple values.
                 - Index: Used to access items, It starts from 0.
                 - Length : used to find total items in an array , arrayname.Length
                 - Array Methods: Syntax: arrayName.method()
@@ -543,6 +543,7 @@ WEB Technologies & AI
         - useCallback: used to memorize  expensive calculation result of a component and only perform when its dependency changes. Hook returns a function, syntax: useCallback(()=>{
                     ``   expensivecalculation step
                     },[dependency])``
+       
         - Custom Hooks:  undefined Hooks, create a js file with name startswith 'use' keyword, define a function and export same.
 13. Conditional Rendering: Based on condition display content in jsx, uses ternary(?:) operator/ truthy (&&) operators in jsx
 14. list Rendering : use map array method to get each value of array. Use key props to identify duplicate elemnts by component for efficient management, key should be unique.
@@ -554,12 +555,29 @@ WEB Technologies & AI
         - All url/route should be inside 'Routes' component of react-router-dom, path set up code should given in root component file.
         - Inorder to setup path use 'route' component inside routes. Which 2 attributes, path and element.
     - Link component used to navigate from one page to another without reloading entire page.
+    - useNavigate hook : used to navigate from one page to another. Hook Return a function which is capable of redirecting from one page to another.
+     - useParams : used to fetch data from parameter
+
 16. Form Handling : Means Managing user inputs and responding to form events like submitting/ typing etc... based on react form handling we can classify component as 
     - controlled components (Recommend) :  React components uses state to store user inputs.
     - uncrontrolled components : Components can directly access real dom element to fetch its data, use useRef hook.
 17. API call in React
     - using fetch method.
+    - using Axios library  
+        - Install : npm install axios
+18. Axios Library : used to make api call and it returns promise
+    - install axios: npm install axios
+    - Axios Instance: Axios instance is a customized Axios object created using axios.create() that stores common API configuration and can be reused for multiple HTTP requests.
+    - Axios Interceptors : used to intercept request or response before they handled by then() or catch() method. Used For 
+        - Global error handling
+        - Adding Logging Token/Authentication
+        - Logging Request/responses 
+        
+19. Sharing data between components.
+    - State Lifting : uses 'props' to share data betweeen unrelated components. Here state/data will be lifted to common parent so that its child can access data/state using props.
 
+
+    
     SDLC- Software Development Lifecycle
 ------------------------------------------------
 
@@ -584,7 +602,7 @@ WEB Technologies & AI
                 }
                 downloads:[
                     {
-                        timestap:"", resume image:""....
+                        timestap:"", resumeImage:"", resumeId:"",jobRole:""
                     }
                 ]
         - REST API DESIGN   
@@ -597,7 +615,30 @@ WEB Technologies & AI
                GET               /downloads                View all downloads resume
                DELETE            /downloads/id             Remove a resume from json file.
 
-
+JSON SERVER CREATION
+----------------------
+1. To store and manage JSON type data via API call
+2. Steps to create json Server
+    - Create a folder for server
+    - Create package.json file for project configuration : npm init -y
+    - Create JSON file to store and manage json data inside the folder
+    - To run json file use json-server package, to install json-server : npm i json-server
+    - Command to run JSON server : npx json-server json-file-name
+3. Deploy json file using Node
+    - Create index.js file in server folder.
+    - Inside index.js file define steps  run json file using node.
+        - Import json-server package
+        - create server for running json file use json-server package
+        - setup the route/url for json file that should be run by the server
+        - Make sure parse json data before node process use a middleware in Nodejs
+        - create port number to run the app in server.
+        - use json middleware in the server app
+        - use router in the server app
+        - run the server app in the given port, command for run server app: node index.js
+    - Install json-server with stable version: npm i json-server@0.17.0
+    - Update package.json file scripts key as  "script" :{"start":"node index.js"}
+    - push all server codes to git repository
+    - Render can access github repo to deploy the node js application.
 
 
 

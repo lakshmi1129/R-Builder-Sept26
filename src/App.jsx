@@ -10,6 +10,8 @@ import View from './pages/View'
 import Downloads from './pages/Downloads'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import { ToastContainer, toast } from 'react-toastify';
+
 
 
 
@@ -29,6 +31,7 @@ function App() {
           <Route path='/*' element={<Pnf/>}/>
         </Routes>
       <Footer/>
+       <ToastContainer position='top-right' theme='colored' autoClose={2000}/>
    </>
   )
 }
